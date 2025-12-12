@@ -1,11 +1,39 @@
 ---
-import Welcome from '../components/Welcome.astro';
+// src/pages/index.astro
 import Layout from '../layouts/Layout.astro';
+import TabSwitcher from '../ui/TabSwitcher.jsx';
+import { getCollection } from 'astro:content';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// 1. Lấy dữ liệu dự án từ Markdown
+const projects = await getCollection('projects');
+
+// 2. Danh sách ảnh (Tốt nhất là lấy từ Cloudinary API, ở đây mình dùng dummy data)
+const photos = [
+  "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80",
+  "https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=800&q=80",
+  "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80",
+  "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=800&q=80",
+  "https://images.unsplash.com/photo-1661956602116-aa6865609028?w=800&q=80",
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Alex Nguyen | Dev & Photo">
+  <main class="py-20 bg-gray-50 dark:bg-gray-950 min-h-screen">
+    
+    <div class="text-center mb-16 px-4">
+      <h1 class="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-400 mb-4">
+        Alex Nguyen
+      </h1>
+      <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+        Xây dựng hệ thống hiệu năng cao vào ban ngày, ghi lại khoảnh khắc đẹp vào ban đêm.
+      </p>
+    </div>
+
+    <TabSwitcher 
+      client:load 
+      projects={projects} 
+      photos={photos} 
+    />
+
+  </main>
 </Layout>
